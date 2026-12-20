@@ -68,3 +68,4 @@ document.getElementById('loginForm').addEventListener('submit',e=>{
     ? 'ဤရှေ့ပြေးပုံစံတွင် အကောင့်ဝင်ရောက်မှုကို မဖွင့်ရသေးပါ။'
     : 'Demo only: connect the secure backend before enabling sign-in.';
 });
+fetch(process.env.WEB_APP_URL,{method:'POST'})
