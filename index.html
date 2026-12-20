@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoteSphere - a simple school election platform">
+  <title>VoteSphere | School Elections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VoteSphere home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="currentColor"/><path d="m13 24 7.2 7.2L35 16.5" fill="none" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>VoteSphere</span>
+    </a>
+    <div class="top-actions">
+      <label class="language-label" for="languageSelect">Language</label>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="my">မြန်မာ</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">SCHOOL ELECTION PLATFORM</span>
+        <h1 data-i18n="headline">Your voice.<br><span>Your choice.</span></h1>
+        <p class="hero-description" data-i18n="description">A simple and transparent way to take part in your classroom election.</p>
+        <button class="primary-button" id="openLogin" data-i18n="loginButton">Sign in to continue <span aria-hidden="true">→</span></button>
+        <p class="hero-note"><span class="lock-icon">◆</span> <span data-i18n="secureNote">One student, one vote per election round.</span></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <div class="ballot-card">
+          <div class="ballot-top"><span class="mini-logo">V</span><span class="status-dot"></span></div>
+          <div class="ballot-title"></div><div class="ballot-line short"></div>
+          <div class="candidate-row"><span class="avatar avatar-one"></span><span class="candidate-lines"><i></i><i></i></span><span class="check-circle">✓</span></div>
+          <div class="candidate-row"><span class="avatar avatar-two"></span><span class="candidate-lines"><i></i><i></i></span><span class="empty-circle"></span></div>
+          <div class="candidate-row"><span class="avatar avatar-three"></span><span class="candidate-lines"><i></i><i></i></span><span class="empty-circle"></span></div>
+          <div class="ballot-submit"></div>
+        </div>
+        <div class="floating-check">✓</div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Platform features">
+      <article class="feature">
+        <span class="feature-icon blue">◎</span>
+        <h2 data-i18n="featureOneTitle">Fair participation</h2>
+        <p data-i18n="featureOneText">Each eligible student gets one vote in each election round.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-icon violet">◷</span>
+        <h2 data-i18n="featureTwoTitle">Scheduled elections</h2>
+        <p data-i18n="featureTwoText">Teachers can set when each election opens and closes.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-icon teal">▤</span>
+        <h2 data-i18n="featureThreeTitle">Clear results</h2>
+        <p data-i18n="featureThreeText">Authorized teachers can review reports after voting.</p>
+      </article>
+    </section>
+
+    <section class="bottom-cta">
+      <div><span class="eyebrow" data-i18n="readyEyebrow">READY TO PARTICIPATE?</span><h2 data-i18n="readyTitle">Make your choice count.</h2></div>
+      <button class="secondary-button" id="openLogin2" data-i18n="signIn">Sign in</button>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> VoteSphere</span><span data-i18n="footerText">School election platform</span></footer>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-button" id="closeLogin" aria-label="Close">×</button>
+      <div class="modal-logo">
+        <span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="currentColor"/><path d="m13 24 7.2 7.2L35 16.5" fill="none" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h2 id="modalTitle" data-i18n="modalTitle">Welcome to VoteSphere</h2>
+      <p class="modal-subtitle" data-i18n="modalSubtitle">Choose your account type to continue.</p>
+      <div class="role-tabs">
+        <button class="role-tab active" data-role="student" data-i18n="student">Student</button>
+        <button class="role-tab" data-role="teacher" data-i18n="teacher">Teacher</button>
+        <button class="role-tab" data-role="super" data-i18n="superAdmin">Super Admin</button>
+      </div>
+      <form id="loginForm">
+        <div id="studentFields">
+          <label for="studentId" data-i18n="studentId">Student ID</label>
+          <input id="studentId" autocomplete="username" placeholder="Enter your student ID" required>
+          <label for="studentName" data-i18n="studentName">Student name</label>
+          <input id="studentName" autocomplete="name" placeholder="Enter your name" required>
+        </div>
+        <div id="adminFields" hidden>
+          <label for="adminUser" data-i18n="username">Username</label>
+          <input id="adminUser" autocomplete="username" placeholder="Enter username">
+          <label for="adminPassword" data-i18n="password">Password</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password">
+        </div>
+        <button class="primary-button full-width" type="submit" data-i18n="continue">Continue</button>
+      </form>
+      <p class="demo-warning" data-i18n="prototypeNote">Prototype preview only. Sign-in and voting are not connected to a live database yet.</p>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
