@@ -73,7 +73,7 @@ document.getElementById('loginForm').addEventListener('submit',e=>{
     mode: 'no-cors',
     body: formData
   })
-    .then(() => 
+    .then(() => {
       msg.textContent = lang === 'my' ? 'ပေးပို့ပြီးပါပြီ။' : 'Submitted.';
       e.target.reset();
     })
