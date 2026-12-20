@@ -63,7 +63,22 @@ document.querySelectorAll('.role-tab').forEach(tab=>tab.addEventListener('click'
 }));
 document.getElementById('loginForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const msg=document.getElementById('formMessage');
-  msg.textContent=languageSelect.value==='my'
-  fetch(process.env.WEB_APP_URL,{method:'POST'})
+  const msg = document.getElementById('formMessage');
+  const lang = document.getElementById('languageSelect')?.value;
+  msg.textContent = lang === 'my' ? 'ပေးပို့နေပါသည်...' : 'Submitting...';
+  const formData = new FormData(e.target);
+  formData.append('role', typeof selectedRole !== 'undefined' ? selectedRole : '');
+  fetch('https://script.google.com/macros/s/AKfycbxlh9mb3IXzrliuKZ-TUHaB6jXaaTMBfqG8c6ELIGWpXGHCE2hnD-pOGgoY7OeqNyDc/exec', {
+    method: 'POST',
+    mode: 'no-cors',
+    body: formData
+  })
+    .then(() => {
+      msg.textContent = lang === 'my' ? 'ပေးပို့ပြီးပါပြီ။' : 'Submitted.';
+      e.target.reset();
+    })
+    .catch((err) => {
+      console.error(err);
+      msg.textContent = lang === 'my' ? 'ပေးပို့၍မရပါ။' : 'Failed to submit.';
+    });
 });
